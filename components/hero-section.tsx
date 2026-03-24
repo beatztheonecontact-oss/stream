@@ -5,7 +5,7 @@ import { ArrowUpRight, Clock, Globe, CheckCircle } from "lucide-react"
 
 const trustItems = [
   { icon: Clock, text: "Delivered in 48 hours" },
-  { icon: Globe, text: "500+ websites built" },
+  { icon: Globe, text: "Trusted by businesses worldwide" },
   { icon: CheckCircle, text: "100% satisfaction guarantee" },
 ]
 
@@ -38,7 +38,7 @@ export function HeroSection() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-secondary mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
             <span className="text-xs text-muted-foreground font-medium tracking-wide uppercase">
-              AI-Powered Websites
+              Professional Web Solutions
             </span>
           </div>
 

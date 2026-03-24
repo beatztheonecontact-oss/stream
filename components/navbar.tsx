@@ -26,9 +26,10 @@ export function Navbar() {
             <Image
               src="/images/logo.png"
               alt="Streamologia"
-              width={32}
-              height={32}
-              className="w-8 h-8"
+              width={180}
+              height={48}
+              className="h-10 w-auto"
+              priority
             />
           </Link>
 

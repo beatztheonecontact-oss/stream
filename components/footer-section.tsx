@@ -38,9 +38,9 @@ export function FooterSection() {
               <Image
                 src="/images/logo.png"
                 alt="Streamologia"
-                width={40}
-                height={40}
-                className="w-10 h-10"
+                width={180}
+                height={48}
+                className="h-12 w-auto"
               />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">

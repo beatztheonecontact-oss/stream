@@ -10,8 +10,8 @@ const steps = [
   },
   {
     number: "02",
-    title: "AI Generates Your Content",
-    description: "Our AI creates compelling copy, suggests images, and structures your entire website.",
+    title: "Streamologia Generates Your Content",
+    description: "Our proprietary technology creates compelling copy, suggests images, and structures your entire website.",
   },
   {
     number: "03",
