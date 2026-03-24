@@ -42,50 +42,76 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="relative bg-background py-24 lg:py-32 overflow-hidden">
+    <section id="faq" className="relative py-24 lg:py-32 overflow-hidden" style={{ background: 'rgb(3, 0, 20)' }}>
       {/* Background Effects */}
       <div className="absolute inset-0 grid-background opacity-30" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon-cyan/5 rounded-full blur-[150px]" />
+      <div 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full" 
+        style={{ background: 'rgba(0, 240, 255, 0.05)', filter: 'blur(150px)' }} 
+      />
       
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="inline-block text-sm font-medium text-neon-cyan tracking-wide uppercase px-3 py-1 rounded-full border border-neon-cyan/30 bg-neon-cyan/5">
+          <span 
+            className="inline-block text-sm font-medium tracking-wide uppercase px-3 py-1 rounded-full"
+            style={{ 
+              color: '#00f0ff',
+              border: '1px solid rgba(0, 240, 255, 0.3)',
+              background: 'rgba(0, 240, 255, 0.05)'
+            }}
+          >
             FAQ
           </span>
-          <h2 className="mt-6 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
-            Frequently asked <span className="text-neon-cyan neon-text-cyan">questions</span>
+          <h2 className="mt-6 text-3xl sm:text-4xl font-bold tracking-tight" style={{ color: '#f5f5f5' }}>
+            Frequently asked <span className="neon-text-cyan">questions</span>
           </h2>
         </div>
 
         {/* FAQ Items */}
-        <div className="divide-y divide-border rounded-xl border border-border overflow-hidden">
+        <div 
+          className="rounded-xl overflow-hidden"
+          style={{ border: '1px solid rgba(26, 26, 62, 0.8)' }}
+        >
           {faqs.map((faq, index) => (
             <div 
               key={index} 
-              className={`transition-all duration-300 ${openIndex === index ? 'bg-surface-elevated' : 'bg-surface hover:bg-surface-elevated/50'}`}
+              className="transition-all duration-300"
+              style={{ 
+                background: openIndex === index ? 'rgba(15, 15, 48, 0.9)' : 'rgba(7, 7, 32, 0.8)',
+                borderBottom: index < faqs.length - 1 ? '1px solid rgba(26, 26, 62, 0.8)' : 'none'
+              }}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
                 className="flex items-start justify-between w-full text-left gap-4 p-6"
               >
-                <span className={`text-lg font-medium transition-colors duration-300 ${openIndex === index ? 'text-neon-cyan' : 'text-foreground'}`}>
+                <span 
+                  className="text-lg font-medium transition-colors duration-300"
+                  style={{ color: openIndex === index ? '#00f0ff' : '#f5f5f5' }}
+                >
                   {faq.question}
                 </span>
                 <span className="flex-shrink-0 mt-1">
                   {openIndex === index ? (
-                    <div className="w-6 h-6 rounded-full bg-neon-cyan/20 flex items-center justify-center shadow-[0_0_10px_var(--neon-cyan-glow)]">
-                      <Minus className="h-4 w-4 text-neon-cyan" />
+                    <div 
+                      className="w-6 h-6 rounded-full flex items-center justify-center"
+                      style={{ background: 'rgba(0, 240, 255, 0.2)', boxShadow: '0 0 10px rgba(0, 240, 255, 0.5)' }}
+                    >
+                      <Minus className="h-4 w-4" style={{ color: '#00f0ff' }} />
                     </div>
                   ) : (
-                    <div className="w-6 h-6 rounded-full bg-surface-elevated border border-border flex items-center justify-center hover:border-neon-cyan/30 transition-colors">
-                      <Plus className="h-4 w-4 text-muted-foreground" />
+                    <div 
+                      className="w-6 h-6 rounded-full flex items-center justify-center transition-colors"
+                      style={{ background: 'rgba(15, 15, 48, 0.8)', border: '1px solid rgba(26, 26, 62, 0.8)' }}
+                    >
+                      <Plus className="h-4 w-4" style={{ color: '#a0a0b0' }} />
                     </div>
                   )}
                 </span>
               </button>
               <div className={`overflow-hidden transition-all duration-300 ${openIndex === index ? 'max-h-96' : 'max-h-0'}`}>
-                <p className="px-6 pb-6 text-muted-foreground leading-relaxed pr-12">
+                <p className="px-6 pb-6 leading-relaxed pr-12" style={{ color: '#a0a0b0' }}>
                   {faq.answer}
                 </p>
               </div>
@@ -95,9 +121,13 @@ export function FAQSection() {
 
         {/* CTA */}
         <div className="mt-16 text-center">
-          <p className="text-muted-foreground">
+          <p style={{ color: '#a0a0b0' }}>
             Still have questions?{" "}
-            <a href="#" className="text-neon-cyan hover:underline font-medium transition-all hover:drop-shadow-[0_0_10px_var(--neon-cyan)]">
+            <a 
+              href="#" 
+              className="font-medium transition-all hover:underline"
+              style={{ color: '#00f0ff' }}
+            >
               Contact our team
             </a>
           </p>

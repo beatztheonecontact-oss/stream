@@ -23,43 +23,65 @@ const reasons = [
 
 export function AgenciesSection() {
   return (
-    <section id="agencies" className="relative bg-surface py-24 lg:py-32 overflow-hidden">
+    <section id="agencies" className="relative py-24 lg:py-32 overflow-hidden" style={{ background: '#070720' }}>
       {/* Background Effects */}
       <div className="absolute inset-0 grid-background opacity-30" />
-      <div className="absolute top-0 left-0 w-96 h-96 bg-neon-lime/5 rounded-full blur-[120px]" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-neon-cyan/5 rounded-full blur-[100px]" />
+      <div className="absolute top-0 left-0 w-96 h-96 rounded-full neon-orb" style={{ background: 'rgba(214, 249, 1, 0.06)' }} />
+      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full neon-orb" style={{ background: 'rgba(0, 240, 255, 0.06)', animationDelay: '2s' }} />
       
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content */}
           <div>
-            <span className="inline-block text-sm font-medium text-neon-lime tracking-wide uppercase px-3 py-1 rounded-full border border-neon-lime/30 bg-neon-lime/5">
+            <span 
+              className="inline-block text-sm font-medium tracking-wide uppercase px-3 py-1 rounded-full"
+              style={{ 
+                color: '#d6f901',
+                border: '1px solid rgba(214, 249, 1, 0.3)',
+                background: 'rgba(214, 249, 1, 0.05)'
+              }}
+            >
               For Agencies
             </span>
-            <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight text-balance">
+            <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance" style={{ color: '#f5f5f5' }}>
               Resell websites{" "}
-              <span className="text-neon-lime neon-text-lime">under your brand</span>
+              <span className="neon-text-lime">under your brand</span>
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-4 text-lg leading-relaxed" style={{ color: '#a0a0b0' }}>
               Join our white-label program and add website development to your service offering without any of the complexity.
             </p>
 
             <div className="mt-8 space-y-6">
               {reasons.map((reason, index) => (
                 <div key={index} className="flex gap-4 group">
-                  <div className="w-12 h-12 rounded-xl bg-neon-lime/10 border border-neon-lime/20 flex items-center justify-center flex-shrink-0 group-hover:border-neon-lime/50 group-hover:shadow-[0_0_20px_var(--neon-lime-glow)] transition-all duration-300">
-                    <reason.icon className="h-6 w-6 text-neon-lime" />
+                  <div 
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300"
+                    style={{ 
+                      background: 'rgba(214, 249, 1, 0.1)',
+                      border: '1px solid rgba(214, 249, 1, 0.2)'
+                    }}
+                  >
+                    <reason.icon className="h-6 w-6" style={{ color: '#d6f901' }} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground group-hover:text-neon-lime transition-colors duration-300">{reason.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{reason.description}</p>
+                    <h3 className="font-semibold transition-colors duration-300 group-hover:text-[#d6f901]" style={{ color: '#f5f5f5' }}>
+                      {reason.title}
+                    </h3>
+                    <p className="mt-1 text-sm" style={{ color: '#a0a0b0' }}>{reason.description}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-10">
-              <Button className="bg-neon-lime text-primary-foreground hover:bg-neon-lime/90 rounded-full px-6 font-medium transition-all duration-300 hover:shadow-[0_0_30px_var(--neon-lime-glow)]">
+              <Button 
+                className="rounded-full px-6 font-medium transition-all duration-300 hover:scale-105"
+                style={{ 
+                  background: '#d6f901', 
+                  color: '#030014',
+                  boxShadow: '0 0 20px rgba(214, 249, 1, 0.3)'
+                }}
+              >
                 Become a Partner
                 <ArrowUpRight className="ml-2 h-4 w-4" />
               </Button>
@@ -67,32 +89,33 @@ export function AgenciesSection() {
           </div>
 
           {/* Right Content - Stats */}
-          <div className="relative bg-background/50 backdrop-blur-sm border border-border rounded-xl p-8 lg:p-10 group hover:border-neon-lime/30 transition-all duration-500 overflow-hidden">
-            {/* Animated background */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-              <div className="absolute inset-0 bg-gradient-to-br from-neon-lime/5 via-transparent to-neon-cyan/5" />
-            </div>
-            
-            <h3 className="relative text-xl font-semibold text-foreground mb-8">
+          <div 
+            className="relative backdrop-blur-sm rounded-xl p-8 lg:p-10 group transition-all duration-500 overflow-hidden neon-card"
+            style={{ 
+              background: 'rgba(3, 0, 20, 0.5)',
+              border: '1px solid rgba(26, 26, 62, 0.8)'
+            }}
+          >
+            <h3 className="relative text-xl font-semibold mb-8" style={{ color: '#f5f5f5' }}>
               The Math is Simple
             </h3>
             
             <div className="relative space-y-6">
-              <div className="flex justify-between items-center pb-4 border-b border-border group-hover:border-neon-lime/20 transition-colors">
-                <span className="text-muted-foreground">You sell to your client</span>
-                <span className="text-2xl font-bold text-foreground">$500</span>
+              <div className="flex justify-between items-center pb-4" style={{ borderBottom: '1px solid rgba(26, 26, 62, 0.8)' }}>
+                <span style={{ color: '#a0a0b0' }}>You sell to your client</span>
+                <span className="text-2xl font-bold" style={{ color: '#f5f5f5' }}>$500</span>
               </div>
-              <div className="flex justify-between items-center pb-4 border-b border-border group-hover:border-neon-lime/20 transition-colors">
-                <span className="text-muted-foreground">You pay Streamologia</span>
-                <span className="text-2xl font-bold text-foreground">$200</span>
+              <div className="flex justify-between items-center pb-4" style={{ borderBottom: '1px solid rgba(26, 26, 62, 0.8)' }}>
+                <span style={{ color: '#a0a0b0' }}>You pay Streamologia</span>
+                <span className="text-2xl font-bold" style={{ color: '#f5f5f5' }}>$200</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-foreground font-medium">You keep</span>
-                <span className="text-3xl font-bold text-neon-lime neon-text-lime">$300</span>
+                <span className="font-medium" style={{ color: '#f5f5f5' }}>You keep</span>
+                <span className="text-3xl font-bold neon-text-lime">$300</span>
               </div>
             </div>
 
-            <div className="relative mt-8 pt-6 border-t border-border group-hover:border-neon-lime/20 transition-colors">
+            <div className="relative mt-8 pt-6" style={{ borderTop: '1px solid rgba(26, 26, 62, 0.8)' }}>
               <div className="grid grid-cols-3 gap-4 text-center">
                 {[
                   { clients: 10, profit: "$3,000" },
@@ -100,9 +123,11 @@ export function AgenciesSection() {
                   { clients: 50, profit: "$15,000" },
                 ].map((item, index) => (
                   <div key={index} className="group/stat">
-                    <div className="text-2xl font-bold text-foreground group-hover/stat:text-neon-lime transition-colors duration-300">{item.clients}</div>
-                    <div className="text-xs text-muted-foreground">clients/year</div>
-                    <div className="text-sm font-medium text-neon-lime mt-1">{item.profit}</div>
+                    <div className="text-2xl font-bold transition-colors duration-300 group-hover/stat:text-[#d6f901]" style={{ color: '#f5f5f5' }}>
+                      {item.clients}
+                    </div>
+                    <div className="text-xs" style={{ color: '#a0a0b0' }}>clients/year</div>
+                    <div className="text-sm font-medium mt-1" style={{ color: '#d6f901' }}>{item.profit}</div>
                   </div>
                 ))}
               </div>

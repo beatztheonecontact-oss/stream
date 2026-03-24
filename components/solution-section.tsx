@@ -25,23 +25,30 @@ const benefits = [
 
 export function SolutionSection() {
   return (
-    <section className="relative bg-surface py-24 lg:py-32 overflow-hidden">
+    <section className="relative py-24 lg:py-32 overflow-hidden" style={{ background: '#070720' }}>
       {/* Background Effects */}
       <div className="absolute inset-0 grid-background opacity-30" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-neon-cyan/5 rounded-full blur-[120px]" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-neon-lime/5 rounded-full blur-[100px]" />
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full neon-orb" style={{ background: 'rgba(0, 240, 255, 0.08)' }} />
+      <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full neon-orb" style={{ background: 'rgba(214, 249, 1, 0.06)', animationDelay: '3s' }} />
       
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center">
-          <span className="inline-block text-sm font-medium text-neon-cyan tracking-wide uppercase px-3 py-1 rounded-full border border-neon-cyan/30 bg-neon-cyan/5">
+          <span 
+            className="inline-block text-sm font-medium tracking-wide uppercase px-3 py-1 rounded-full"
+            style={{ 
+              color: '#00f0ff',
+              border: '1px solid rgba(0, 240, 255, 0.3)',
+              background: 'rgba(0, 240, 255, 0.05)'
+            }}
+          >
             The Solution
           </span>
-          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight text-balance">
+          <h2 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance" style={{ color: '#f5f5f5' }}>
             We build your website.{" "}
-            <span className="text-neon-cyan neon-text-cyan">You focus on your business.</span>
+            <span className="neon-text-cyan">You focus on your business.</span>
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+          <p className="mt-4 text-lg leading-relaxed" style={{ color: '#a0a0b0' }}>
             Streamologia handles everything so you can get back to what you do best.
           </p>
         </div>
@@ -51,34 +58,41 @@ export function SolutionSection() {
           {benefits.map((benefit, index) => (
             <div
               key={index}
-              className="group relative bg-background/50 backdrop-blur-sm border border-border rounded-xl p-8 lg:p-10 transition-all duration-500 neon-card overflow-hidden"
+              className="group relative backdrop-blur-sm rounded-xl p-8 lg:p-10 transition-all duration-500 neon-card overflow-hidden"
+              style={{ 
+                background: 'rgba(3, 0, 20, 0.5)',
+                border: '1px solid rgba(26, 26, 62, 0.8)'
+              }}
             >
-              {/* Animated gradient border on hover */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-neon-cyan/10 via-transparent to-neon-lime/10" />
-              </div>
-              
               {/* Icon */}
-              <div className={`relative w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 ${
-                benefit.color === 'cyan' 
-                  ? 'bg-neon-cyan/10 border border-neon-cyan/20 group-hover:border-neon-cyan/50 group-hover:shadow-[0_0_30px_var(--neon-cyan-glow)]' 
-                  : 'bg-neon-lime/10 border border-neon-lime/20 group-hover:border-neon-lime/50 group-hover:shadow-[0_0_30px_var(--neon-lime-glow)]'
-              }`}>
-                <benefit.icon className={`h-7 w-7 ${benefit.color === 'cyan' ? 'text-neon-cyan' : 'text-neon-lime'}`} />
+              <div 
+                className="relative w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-300"
+                style={{ 
+                  background: benefit.color === 'cyan' ? 'rgba(0, 240, 255, 0.1)' : 'rgba(214, 249, 1, 0.1)',
+                  border: `1px solid ${benefit.color === 'cyan' ? 'rgba(0, 240, 255, 0.2)' : 'rgba(214, 249, 1, 0.2)'}`
+                }}
+              >
+                <benefit.icon 
+                  className="h-7 w-7" 
+                  style={{ color: benefit.color === 'cyan' ? '#00f0ff' : '#d6f901' }} 
+                />
               </div>
 
               {/* Content */}
-              <h3 className="relative text-xl font-semibold text-foreground mb-3 group-hover:text-neon-cyan transition-colors duration-300">
+              <h3 
+                className="relative text-xl font-semibold mb-3 transition-colors duration-300 group-hover:text-[#00f0ff]"
+                style={{ color: '#f5f5f5' }}
+              >
                 {benefit.title}
               </h3>
-              <p className="relative text-muted-foreground leading-relaxed">
+              <p className="relative leading-relaxed" style={{ color: '#a0a0b0' }}>
                 {benefit.description}
               </p>
               
               {/* Decorative corner */}
-              <div className="absolute top-0 right-0 w-20 h-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                <div className={`absolute top-4 right-4 w-2 h-2 rounded-full ${benefit.color === 'cyan' ? 'bg-neon-cyan' : 'bg-neon-lime'} animate-pulse`} />
-              </div>
+              <div className="absolute top-4 right-4 w-2 h-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-pulse"
+                style={{ background: benefit.color === 'cyan' ? '#00f0ff' : '#d6f901' }}
+              />
             </div>
           ))}
         </div>
