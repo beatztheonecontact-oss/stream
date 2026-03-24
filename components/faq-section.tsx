@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     question: "Do you build websites in languages other than English?",
-    answer: "Yes! We build websites in any language. Our AI can generate content in multiple languages, and our team includes native speakers of French, Arabic, Spanish, and more.",
+    answer: "Yes! We build websites in any language. Our technology can generate content in multiple languages, and our team includes native speakers of French, Arabic, Spanish, and more.",
   },
   {
     question: "What happens when my subscription renews?",
@@ -42,42 +42,53 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="relative bg-background py-24 lg:py-32">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="relative bg-background py-24 lg:py-32 overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 grid-background opacity-30" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon-cyan/5 rounded-full blur-[150px]" />
+      
+      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="text-sm font-medium text-primary tracking-wide uppercase">
+          <span className="inline-block text-sm font-medium text-neon-cyan tracking-wide uppercase px-3 py-1 rounded-full border border-neon-cyan/30 bg-neon-cyan/5">
             FAQ
           </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
-            Frequently asked questions
+          <h2 className="mt-6 text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+            Frequently asked <span className="text-neon-cyan neon-text-cyan">questions</span>
           </h2>
         </div>
 
         {/* FAQ Items */}
-        <div className="divide-y divide-border">
+        <div className="divide-y divide-border rounded-xl border border-border overflow-hidden">
           {faqs.map((faq, index) => (
-            <div key={index} className="py-6">
+            <div 
+              key={index} 
+              className={`transition-all duration-300 ${openIndex === index ? 'bg-surface-elevated' : 'bg-surface hover:bg-surface-elevated/50'}`}
+            >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="flex items-start justify-between w-full text-left gap-4"
+                className="flex items-start justify-between w-full text-left gap-4 p-6"
               >
-                <span className="text-lg font-medium text-foreground">
+                <span className={`text-lg font-medium transition-colors duration-300 ${openIndex === index ? 'text-neon-cyan' : 'text-foreground'}`}>
                   {faq.question}
                 </span>
                 <span className="flex-shrink-0 mt-1">
                   {openIndex === index ? (
-                    <Minus className="h-5 w-5 text-primary" />
+                    <div className="w-6 h-6 rounded-full bg-neon-cyan/20 flex items-center justify-center shadow-[0_0_10px_var(--neon-cyan-glow)]">
+                      <Minus className="h-4 w-4 text-neon-cyan" />
+                    </div>
                   ) : (
-                    <Plus className="h-5 w-5 text-muted-foreground" />
+                    <div className="w-6 h-6 rounded-full bg-surface-elevated border border-border flex items-center justify-center hover:border-neon-cyan/30 transition-colors">
+                      <Plus className="h-4 w-4 text-muted-foreground" />
+                    </div>
                   )}
                 </span>
               </button>
-              {openIndex === index && (
-                <p className="mt-4 text-muted-foreground leading-relaxed pr-12">
+              <div className={`overflow-hidden transition-all duration-300 ${openIndex === index ? 'max-h-96' : 'max-h-0'}`}>
+                <p className="px-6 pb-6 text-muted-foreground leading-relaxed pr-12">
                   {faq.answer}
                 </p>
-              )}
+              </div>
             </div>
           ))}
         </div>
@@ -86,7 +97,7 @@ export function FAQSection() {
         <div className="mt-16 text-center">
           <p className="text-muted-foreground">
             Still have questions?{" "}
-            <a href="#" className="text-primary hover:underline font-medium">
+            <a href="#" className="text-neon-cyan hover:underline font-medium transition-all hover:drop-shadow-[0_0_10px_var(--neon-cyan)]">
               Contact our team
             </a>
           </p>
